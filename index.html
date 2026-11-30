@@ -52,7 +52,11 @@ summary{cursor:pointer;font-weight:600;padding:2px 0}
 details[open] summary{margin-bottom:10px}
 .envio{border-top:1px solid var(--line);padding:12px 0}
 .envio strong{display:block;margin-bottom:8px}
-.revela{text-align:center;padding:32px 18px}
+.revela{text-align:center;padding:36px 22px}
+.revela h2{font-size:1.45rem;margin:0 0 12px}
+.revela .boas-vindas{font-size:1rem;margin:0 0 12px}
+.revela .lembrete{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0 20px;font-size:.95rem}
+.revela .acao{margin-top:4px}
 .nome{font-size:2rem;font-weight:800;color:var(--pri);margin:12px 0 18px;overflow-wrap:anywhere}
 [hidden]{display:none!important}
 </style>
@@ -229,11 +233,21 @@ function mostrarRevelacao(codigo) {
     segredo.hidden = !segredo.hidden;
     botao.textContent = segredo.hidden ? "👀 Ver quem eu tirei" : "🙈 Esconder";
   };
-  caixa.append(el("h2", { textContent: `Olá, ${d.g}!` }));
-  if (d.e) caixa.append(el("p", { textContent: d.e }));
+  caixa.append(el("h2", { textContent: `Olá, ${d.g}! 🎁` }));
+  if (d.e) caixa.append(el("p", { className: "mut", textContent: d.e }));
   if (d.d) caixa.append(el("p", { className: "mut", textContent: "📅 " + d.d }));
-  if (d.v) caixa.append(el("p", { className: "mut", textContent: "💰 Presente: " + d.v }));
-  caixa.append(el("p", { className: "mut", textContent: "Confira se ninguém está olhando." }), segredo, botao);
+  caixa.append(
+    el("p", {
+      className: "boas-vindas",
+      textContent: "Para descobrir quem você tirou no Amigo Oculto, clique no botão abaixo."
+    }),
+    el("p", {
+      className: "lembrete",
+      textContent: "🎁 Lembrando que o valor mínimo do presente é de R$ 30,00."
+    }),
+    segredo,
+    el("div", { className: "acao" }, botao)
+  );
 }
 
 /* ---------- Sorteio ---------- */
