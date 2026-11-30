@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amigo Oculto</title>
+<meta property="og:title" content="Amigo Oculto 🎁">
+<meta property="og:description" content="Toque para descobrir quem você tirou.">
+<style>
+:root{--bg:#f6f1ea;--card:#fff;--txt:#23201d;--mut:#6f675f;--line:#e3dad0;--pri:#a3202f;--ok:#17633f;--warn:#fff3cd;--warntxt:#5c4400;--bom:#dcf1e4;--bomtxt:#12482e}
+@media (prefers-color-scheme:dark){:root{--bg:#181513;--card:#242020;--txt:#f2ece6;--mut:#b0a69c;--line:#3b3431;--pri:#d9495a;--ok:#2f9467;--warn:#473a10;--warntxt:#ffe8a3;--bom:#173a29;--bomtxt:#bfeed3}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.45}
+main{max-width:680px;margin:0 auto;padding:20px 16px 48px}
+h1{margin:4px 0 18px;font-size:1.7rem;text-align:center}
+h2{margin:0 0 12px;font-size:1.1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+label{display:block;font-size:.85rem;color:var(--mut);margin-bottom:10px}
+input,select,textarea{width:100%;margin-top:4px;padding:11px;font:inherit;font-size:1rem;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--txt)}
+textarea{min-height:150px;resize:vertical}
+input[type=checkbox]{width:20px;height:20px;margin:0;flex:none;accent-color:var(--pri)}
+button,.btn{font:inherit;font-weight:600;border:1px solid transparent;border-radius:9px;padding:10px 14px;cursor:pointer;background:var(--pri);color:#fff;text-decoration:none;display:inline-block;text-align:center}
+button.sec,.btn.sec{background:transparent;color:var(--txt);border-color:var(--line)}
+button.mini{padding:6px 10px;font-size:.85rem}
+button:disabled{opacity:.45;cursor:default}
+.btn.zap{background:var(--ok)}
+.full{width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>label{flex:1 1 160px}
+.mut{color:var(--mut);font-size:.88rem;margin:0 0 12px}
+.check{display:flex;gap:10px;align-items:center;font-size:.95rem;color:var(--txt);padding:5px 0;margin:0}
+.abas{display:flex;gap:6px;margin-bottom:14px}
+.abas button{flex:1;padding:10px 4px;background:var(--card);color:var(--txt);border-color:var(--line)}
+.abas button[aria-selected=true]{background:var(--pri);color:#fff;border-color:var(--pri)}
+.aviso,.situacao{border-radius:10px;padding:11px 12px;margin-bottom:14px;font-size:.92rem;background:var(--warn);color:var(--warntxt)}
+.situacao.boa{background:var(--bom);color:var(--bomtxt)}
+.erro{color:var(--pri);font-weight:600;margin:10px 0 0}
+.item{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding:9px 0}
+.item>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.item small{display:block;color:var(--mut)}
+.seletor{display:flex;gap:8px;align-items:stretch;margin-bottom:12px}
+.seletor select{margin:0;flex:1;min-width:0;font-weight:700}
+.titulo{font-size:1.15rem;font-weight:700;margin:0;overflow-wrap:anywhere}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:12px 0}
+.chip{display:flex;gap:7px;align-items:center;text-align:left;background:var(--bg);color:var(--txt);border-color:var(--line);font-weight:500;min-height:48px;overflow-wrap:anywhere;padding:8px 10px}
+.chip small{display:block;font-size:.72rem;opacity:.85}
+.chip[aria-pressed=true]{background:var(--pri);color:#fff;border-color:var(--pri)}
+.chip:disabled{opacity:.6}
+.navega{position:sticky;bottom:0;background:var(--card);padding:10px 0;display:flex;gap:8px;border-top:1px solid var(--line)}
+.navega button{flex:1}
+summary{cursor:pointer;font-weight:600;padding:2px 0}
+details[open] summary{margin-bottom:10px}
+.envio{border-top:1px solid var(--line);padding:12px 0}
+.envio strong{display:block;margin-bottom:8px}
+.revela{text-align:center;padding:32px 18px}
+.nome{font-size:2rem;font-weight:800;color:var(--pri);margin:12px 0 18px;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <h1>🎁 Amigo Oculto</h1>
+
+  <section id="revelar" class="card revela" hidden></section>
+
+  <div id="organizador" hidden>
+    <div id="avisoLocal" class="aviso" hidden>
+      <b>Página aberta direto do arquivo.</b> Você pode testar, mas os links só funcionam para os outros depois de publicar este <code>index.html</code> na internet (ex.: GitHub Pages).
+    </div>
+
+    <div id="preparo">
+      <nav class="abas" role="tablist">
+        <button type="button" role="tab" data-aba="pessoas">1. Pessoas</button>
+        <button type="button" role="tab" data-aba="regras">2. Regras</button>
+        <button type="button" role="tab" data-aba="sorteio">3. Sortear</button>
+      </nav>
+
+      <!-- PESSOAS -->
+      <div data-painel="pessoas">
+        <div class="card">
+          <h2>Colar a lista de uma vez</h2>
+          <p class="mut">Uma pessoa por linha. Casa e WhatsApp são opcionais, separados por ponto e vírgula:<br><code>Elias; Casa 1; 38 99999-9999</code></p>
+          <textarea id="lote" placeholder="Elias; Casa 1; 38 99999-9999&#10;Maria; Casa 1&#10;João"></textarea>
+          <button type="button" class="full" id="addLote" style="margin-top:10px">Adicionar lista</button>
+          <p class="mut" id="avisoLote" style="margin:10px 0 0" hidden></p>
+        </div>
+
+        <div class="card">
+          <h2 id="tituloForm">Adicionar ou editar uma pessoa</h2>
+          <form id="form">
+            <label>Nome<input id="nome" maxlength="40" required autocomplete="off"></label>
+            <div class="row">
+              <label>WhatsApp com DDD (opcional)<input id="fone" type="tel" maxlength="20" placeholder="38 99999-9999"></label>
+              <label>Casa (opcional)<input id="casa" maxlength="30" list="casas" placeholder="Casa 1" autocomplete="off"></label>
+            </div>
+            <datalist id="casas"></datalist>
+            <div class="row">
+              <button id="salvar">Adicionar</button>
+              <button type="button" class="sec" id="cancelar" hidden>Cancelar edição</button>
+            </div>
+            <p class="erro" id="erroForm" hidden></p>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Participantes <span id="qtd"></span></h2>
+          <p class="mut">Quem tem a mesma <b>casa</b> não tira um ao outro.</p>
+          <div id="listaPessoas"></div>
+        </div>
+      </div>
+
+      <!-- REGRAS -->
+      <div data-painel="regras">
+        <div class="situacao" id="situacaoRegras"></div>
+        <div class="card" id="semPessoas">Cadastre pelo menos 2 pessoas na aba <b>1. Pessoas</b>.</div>
+        <div id="editorRegras">
+          <div class="card">
+            <div class="seletor">
+              <button type="button" class="sec" id="antes" aria-label="Pessoa anterior">◀</button>
+              <select id="quem" aria-label="Escolher participante"></select>
+              <button type="button" class="sec" id="depois" aria-label="Próxima pessoa">▶</button>
+            </div>
+            <p class="titulo" id="tituloRegra"></p>
+            <p class="mut" id="contagem"></p>
+            <label class="check"><input type="checkbox" id="duplo"> Vale nos dois sentidos (o marcado também não tira esta pessoa)</label>
+            <input type="search" id="busca" placeholder="🔍 Buscar nome ou casa" aria-label="Buscar nome ou casa" autocomplete="off">
+            <div class="grade" id="grade"></div>
+            <div class="row" style="margin-bottom:10px">
+              <button type="button" class="sec mini" id="copiarCasa">Repetir nos moradores da casa</button>
+              <button type="button" class="sec mini" id="limpar">Desmarcar todos</button>
+            </div>
+            <div class="navega">
+              <button type="button" class="sec" id="antes2">◀ Anterior</button>
+              <button type="button" id="depois2">Próximo ▶</button>
+            </div>
+          </div>
+          <details class="card">
+            <summary>Conferir todas as regras</summary>
+            <div id="resumo"></div>
+          </details>
+        </div>
+      </div>
+
+      <!-- SORTEIO -->
+      <div data-painel="sorteio">
+        <div class="situacao" id="situacaoSorteio"></div>
+        <div class="card">
+          <h2>Dados do evento</h2>
+          <label>Nome do evento<input id="evento" maxlength="60" placeholder="Natal da Família"></label>
+          <div class="row">
+            <label>Data e local<input id="data" maxlength="60" placeholder="24/12 na casa de..."></label>
+            <label>Valor do presente<input id="valor" maxlength="30" placeholder="R$ 50"></label>
+          </div>
+          <label class="check"><input type="checkbox" id="semTroca"> Impedir troca direta (A tira B e B tira A)</label>
+        </div>
+        <button type="button" class="full" id="sortear">🎲 Sortear</button>
+        <p class="erro" id="erroSorteio" hidden></p>
+      </div>
+
+      <details class="card" style="margin-top:14px">
+        <summary>Cópia de segurança</summary>
+        <p class="mut">Salva pessoas e regras em um arquivo, para não perder o cadastro ou levar para outro aparelho. O resultado do sorteio não vai no arquivo.</p>
+        <div class="row">
+          <button type="button" class="sec" id="exportar">Baixar cópia</button>
+          <button type="button" class="sec" id="importar">Restaurar cópia</button>
+        </div>
+        <input type="file" id="arquivo" accept=".json,application/json" hidden>
+      </details>
+    </div>
+
+    <div id="resultado" class="card" hidden>
+      <h2>Sorteio feito ✅</h2>
+      <p class="mut">Os nomes sorteados não aparecem aqui. Envie a cada pessoa <b>somente o link dela</b> e não abra os links dos outros. O sorteio fica salvo neste navegador.</p>
+      <p><b id="progresso"></b></p>
+      <input type="search" id="buscaEnvio" placeholder="🔍 Buscar nome" aria-label="Buscar nome" autocomplete="off">
+      <label class="check" style="margin:8px 0"><input type="checkbox" id="pendentes"> Mostrar só quem falta enviar</label>
+      <div id="envios"></div>
+      <button type="button" class="sec full" id="refazer">Apagar sorteio e voltar às regras</button>
+    </div>
+  </div>
+</main>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const CHAVE = "amigoOculto.v1";
+
+function el(tag, props = {}, ...filhos) {
+  const e = Object.assign(document.createElement(tag), props);
+  e.append(...filhos);
+  return e;
+}
+const simples = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+
+/* ---------- Link individual (embaralhado para não ser lido a olho) ---------- */
+function codificar(obj) {
+  const dados = new TextEncoder().encode(JSON.stringify(obj));
+  const sal = crypto.getRandomValues(new Uint8Array(8));
+  const saida = new Uint8Array(sal.length + dados.length);
+  saida.set(sal);
+  dados.forEach((b, i) => saida[i + 8] = b ^ sal[i % 8] ^ ((i * 31 + 7) & 255));
+  return btoa(String.fromCharCode(...saida)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function decodificar(txt) {
+  const bin = atob(txt.replace(/-/g, "+").replace(/_/g, "/"));
+  const b = Uint8Array.from(bin, c => c.charCodeAt(0));
+  const dados = b.slice(8).map((x, i) => x ^ b[i % 8] ^ ((i * 31 + 7) & 255));
+  return JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(dados));
+}
+
+/* ---------- Tela do participante ---------- */
+function mostrarRevelacao(codigo) {
+  const caixa = $("revelar");
+  caixa.hidden = false;
+  let d;
+  try {
+    d = decodificar(codigo);
+    if (typeof d.g !== "string" || typeof d.r !== "string") throw 0;
+  } catch {
+    caixa.append(el("h2", { textContent: "Link inválido ou incompleto" }),
+      el("p", { textContent: "Peça ao organizador para enviar o link novamente." }));
+    return;
+  }
+  const segredo = el("div", { hidden: true },
+    el("p", { textContent: "Você tirou:" }),
+    el("div", { className: "nome", textContent: d.r }));
+  const botao = el("button", { className: "full", textContent: "👀 Ver quem eu tirei" });
+  botao.onclick = () => {
+    segredo.hidden = !segredo.hidden;
+    botao.textContent = segredo.hidden ? "👀 Ver quem eu tirei" : "🙈 Esconder";
+  };
+  caixa.append(el("h2", { textContent: `Olá, ${d.g}!` }));
+  if (d.e) caixa.append(el("p", { textContent: d.e }));
+  if (d.d) caixa.append(el("p", { className: "mut", textContent: "📅 " + d.d }));
+  if (d.v) caixa.append(el("p", { className: "mut", textContent: "💰 Presente: " + d.v }));
+  caixa.append(el("p", { className: "mut", textContent: "Confira se ninguém está olhando." }), segredo, botao);
+}
+
+/* ---------- Sorteio ---------- */
+function aleatorio(n) {
+  const max = Math.floor(2 ** 32 / n) * n, a = new Uint32Array(1);
+  do crypto.getRandomValues(a); while (a[0] >= max);
+  return a[0] % n;
+}
+function embaralhar(v) {
+  for (let i = v.length - 1; i > 0; i--) {
+    const j = aleatorio(i + 1);
+    [v[i], v[j]] = [v[j], v[i]];
+  }
+  return v;
+}
+const mesmaCasa = (a, b) => !!a.casa.trim() && simples(a.casa) === simples(b.casa);
+const podeTirar = (a, b) => a.id !== b.id && !mesmaCasa(a, b) && !a.bloqueios.includes(b.id);
+
+/* Quem ainda não tem nome (r[i] < 0) consegue receber um dos nomes livres? */
+function viavel(ok, r, usado) {
+  const dono = [];
+  const encaixa = (i, visto) => ok[i].some((pode, j) => {
+    if (!pode || usado[j] || visto[j]) return false;
+    visto[j] = true;
+    if (dono[j] === undefined || encaixa(dono[j], visto)) { dono[j] = i; return true; }
+    return false;
+  });
+  return r.every((x, i) => x >= 0 || encaixa(i, []));
+}
+
+/* Devolve um vetor em que r[i] é o índice de quem i tirou, ou null se não achar. */
+function sortear(p, semTroca) {
+  const n = p.length;
+  const ok = p.map(a => p.map(b => podeTirar(a, b)));
+  const troca = (r, i, j) => semTroca && r[j] === i;
+  const r = Array(n).fill(-1), usado = Array(n).fill(false);
+  if (!viavel(ok, r, usado)) return null;
+
+  // Tentativas puras: todas as combinações válidas têm a mesma chance
+  const base = [...Array(n).keys()];
+  for (let t = 0; t < 20000; t++) {
+    const s = embaralhar([...base]);
+    if (s.every((j, i) => ok[i][j] && !troca(s, i, j))) return s;
+  }
+
+  // Muitas regras: monta pessoa a pessoa, sem seguir caminhos que não fecham
+  let passos = 0;
+  const busca = feitos => {
+    if (feitos === n) return true;
+    if (++passos > 20000) return false;
+    let alvo = -1, opcoes = null;
+    for (const i of embaralhar([...base])) {
+      if (r[i] >= 0) continue;
+      const o = base.filter(j => ok[i][j] && !usado[j] && !troca(r, i, j));
+      if (!opcoes || o.length < opcoes.length) { alvo = i; opcoes = o; }
+    }
+    for (const j of embaralhar(opcoes)) {
+      r[alvo] = j; usado[j] = true;
+      if (viavel(ok, r, usado) && busca(feitos + 1)) return true;
+      r[alvo] = -1; usado[j] = false;
+    }
+    return false;
+  };
+  return busca(0) ? r : null;
+}
+
+/* Explica por que as regras atuais impedem o sorteio ("" se estiver tudo certo). */
+function problema(P) {
+  if (P.length < 3) return "Cadastre pelo menos 3 participantes.";
+  const semOpcao = P.filter(a => !P.some(b => podeTirar(a, b))).map(p => p.nome);
+  if (semOpcao.length) return `Sem ninguém para tirar: ${semOpcao.join(", ")}.`;
+  const ninguem = P.filter(b => !P.some(a => podeTirar(a, b))).map(p => p.nome);
+  if (ninguem.length) return `Ninguém pode tirar: ${ninguem.join(", ")}.`;
+  const ok = P.map(a => P.map(b => podeTirar(a, b)));
+  if (!viavel(ok, P.map(() => -1), []))
+    return "As regras, juntas, não deixam um nome para cada pessoa. Desmarque algumas.";
+  return "";
+}
+
+/* ---------- Organizador ---------- */
+let estado = { evento: "", data: "", valor: "", duplo: false, semTroca: false, pessoas: [], links: null };
+let editando = null, atual = null, aba = "pessoas";
+
+function gravar() {
+  try { localStorage.setItem(CHAVE, JSON.stringify(estado)); }
+  catch { alert("O navegador não permitiu salvar. Baixe uma cópia de segurança e não feche a página antes de enviar todos os links."); }
+}
+function carregar() {
+  try { Object.assign(estado, JSON.parse(localStorage.getItem(CHAVE)) || {}); } catch {}
+}
+function mudou() { erro("erroSorteio"); gravar(); desenhar(); }
+
+function normalizarFone(f) {
+  let d = f.replace(/\D/g, "");
+  if (!d) return "";
+  if (f.trim().startsWith("+")) return d.length >= 8 && d.length <= 15 ? d : null;
+  d = d.replace(/^0+/, "");
+  if (d.length === 10 || d.length === 11) return "55" + d;
+  if ((d.length === 12 || d.length === 13) && d.startsWith("55")) return d;
+  return null;
+}
+
+function erro(id, msg) {
+  $(id).textContent = msg || "";
+  $(id).hidden = !msg;
+}
+
+const novaPessoa = (nome, casa, fone) =>
+  ({ id: Date.now().toString(36) + aleatorio(1e9).toString(36), nome, casa, fone, bloqueios: [] });
+const existe = nome => estado.pessoas.some(p => p.id !== editando && simples(p.nome) === simples(nome));
+
+function adicionarLote(texto) {
+  let novos = 0;
+  const avisos = [];
+  texto.split(/\r?\n/).forEach(linha => {
+    const limpa = linha.trim().replace(/^(\d+\s*[.)\-–:]|[-–•*])\s*/, "");
+    const [bruto, ...resto] = limpa.split(/[;,\t]/).map(s => s.trim());
+    const nome = (bruto || "").slice(0, 40);
+    if (!nome) return;
+    if (existe(nome)) return avisos.push(`${nome}: já estava na lista`);
+    let casa = "", fone = "";
+    resto.filter(Boolean).forEach(campo => {
+      if (/^\+?[\d\s().-]{8,}$/.test(campo)) {
+        const f = normalizarFone(campo);
+        f === null ? avisos.push(`${nome}: WhatsApp inválido, ficou em branco`) : fone = f;
+      } else casa = campo.slice(0, 30);
+    });
+    estado.pessoas.push(novaPessoa(nome, casa, fone));
+    novos++;
+  });
+  return [`${novos} pessoa(s) adicionada(s).`, ...avisos].join(" · ");
+}
+
+function limparForm() {
+  editando = null;
+  $("form").reset();
+  $("salvar").textContent = "Adicionar";
+  $("cancelar").hidden = true;
+  erro("erroForm");
+}
+
+function desenhar() {
+  const sorteado = !!estado.links;
+  $("preparo").hidden = sorteado;
+  $("resultado").hidden = !sorteado;
+  if (sorteado) return desenharEnvios();
+  document.querySelectorAll("[data-aba]").forEach(b => b.setAttribute("aria-selected", b.dataset.aba === aba));
+  document.querySelectorAll("[data-painel]").forEach(d => d.hidden = d.dataset.painel !== aba);
+  desenharPessoas();
+  desenharRegras();
+  desenharSituacao();
+}
+
+function desenharSituacao() {
+  const falha = problema(estado.pessoas);
+  const regras = estado.pessoas.reduce((s, p) => s + p.bloqueios.length, 0);
+  ["situacaoRegras", "situacaoSorteio"].forEach(id => {
+    $(id).className = "situacao" + (falha ? "" : " boa");
+    $(id).textContent = falha ? "⚠️ " + falha
+      : `✅ Sorteio possível: ${estado.pessoas.length} pessoas, ${regras} bloqueio(s) marcado(s).`;
+  });
+}
+
+function desenharPessoas() {
+  const P = estado.pessoas;
+  $("qtd").textContent = `(${P.length})`;
+  $("casas").replaceChildren(...[...new Set(P.map(p => p.casa).filter(Boolean))].map(c => el("option", { value: c })));
+  $("listaPessoas").replaceChildren(...P.map((p, i) => {
+    const editar = el("button", { type: "button", className: "sec mini", textContent: "Editar" });
+    editar.onclick = () => {
+      editando = p.id;
+      $("nome").value = p.nome; $("fone").value = p.fone ? "+" + p.fone : ""; $("casa").value = p.casa;
+      $("salvar").textContent = "Salvar alteração";
+      $("cancelar").hidden = false;
+      $("form").scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+    const remover = el("button", { type: "button", className: "sec mini", textContent: "✕", title: "Remover" });
+    remover.setAttribute("aria-label", "Remover " + p.nome);
+    remover.onclick = () => {
+      if (!confirm(`Remover ${p.nome}?`)) return;
+      estado.pessoas = P.filter(o => o.id !== p.id);
+      estado.pessoas.forEach(o => o.bloqueios = o.bloqueios.filter(id => id !== p.id));
+      limparForm(); mudou();
+    };
+    const extra = [p.casa, p.fone ? "+" + p.fone : "sem WhatsApp"].filter(Boolean).join(" · ");
+    return el("div", { className: "item" },
+      el("div", {}, `${i + 1}. ${p.nome}`, el("small", { textContent: extra })), editar, remover);
+  }));
+}
+
+function marcar(a, b, bloquear) {
+  a.bloqueios = a.bloqueios.filter(id => id !== b.id);
+  if (bloquear) a.bloqueios.push(b.id);
+}
+
+function irPara(passo) {
+  const P = estado.pessoas;
+  const i = P.findIndex(p => p.id === atual);
+  atual = P[(i + passo + P.length) % P.length].id;
+  $("busca").value = "";
+  desenhar();
+}
+
+function desenharRegras() {
+  const P = estado.pessoas;
+  $("semPessoas").hidden = P.length >= 2;
+  $("editorRegras").hidden = P.length < 2;
+  if (P.length < 2) return;
+  const p = P.find(x => x.id === atual) || P[0];
+  atual = p.id;
+  const indice = P.indexOf(p);
+
+  $("quem").replaceChildren(...P.map((x, i) => {
+    const q = P.filter(o => o.id !== x.id && !podeTirar(x, o)).length;
+    return el("option", { value: x.id, textContent: `${i + 1}/${P.length} ${x.nome}${q ? ` (${q})` : ""}` });
+  }));
+  $("quem").value = p.id;
+
+  const opcoes = P.filter(o => podeTirar(p, o)).length;
+  $("tituloRegra").textContent = `${p.nome} NÃO pode tirar:`;
+  $("contagem").textContent = `${P.length - 1 - opcoes} bloqueado(s) · ainda pode tirar ${opcoes} pessoa(s)`;
+  desenharGrade(p);
+  $("copiarCasa").hidden = !P.some(o => o.id !== p.id && mesmaCasa(p, o));
+  $("limpar").disabled = !p.bloqueios.length;
+  $("depois2").textContent = indice === P.length - 1 ? "Voltar ao 1º ▶" : "Próximo ▶";
+
+  $("resumo").replaceChildren(...P.map(x => {
+    const nomes = P.filter(o => o.id !== x.id && !podeTirar(x, o)).map(o => o.nome);
+    const abrir = el("button", { type: "button", className: "sec mini", textContent: "Editar" });
+    abrir.onclick = () => { atual = x.id; $("busca").value = ""; desenhar(); $("quem").scrollIntoView({ block: "center" }); };
+    return el("div", { className: "item" },
+      el("div", {}, x.nome, el("small", { textContent: nomes.length ? "Não tira: " + nomes.join(", ") : "Sem restrições" })), abrir);
+  }));
+}
+
+function desenharGrade(p) {
+  const filtro = simples($("busca").value);
+  const lista = estado.pessoas
+    .filter(o => o.id !== p.id && simples(o.nome + " " + o.casa).includes(filtro))
+    .sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+  $("grade").replaceChildren(...lista.map(o => {
+    const casa = mesmaCasa(p, o), bloqueado = casa || p.bloqueios.includes(o.id);
+    const detalhe = casa ? "mesma casa" : o.casa;
+    const chip = el("button", { type: "button", className: "chip", disabled: casa },
+      el("span", { textContent: bloqueado ? "🚫" : "◯" }),
+      el("span", {}, o.nome, ...(detalhe ? [el("small", { textContent: detalhe })] : [])));
+    chip.setAttribute("aria-pressed", bloqueado);
+    chip.dataset.id = o.id;
+    chip.onclick = () => {
+      marcar(p, o, !bloqueado);
+      if (estado.duplo) marcar(o, p, !bloqueado);
+      mudou();
+      $("grade").querySelector(`[data-id="${CSS.escape(o.id)}"]`)?.focus({ preventScroll: true });
+    };
+    return chip;
+  }));
+  if (!lista.length) $("grade").append(el("p", { className: "mut", textContent: "Nenhum nome encontrado." }));
+}
+
+function desenharEnvios() {
+  const base = location.href.split("#")[0];
+  const local = location.protocol === "file:";
+  const enviados = estado.links.filter(l => l.enviado).length;
+  $("progresso").textContent = `${enviados} de ${estado.links.length} enviados`;
+  const filtro = simples($("buscaEnvio").value), soPendentes = $("pendentes").checked;
+  const visiveis = estado.links.filter(l => simples(l.nome).includes(filtro) && !(soPendentes && l.enviado));
+  $("envios").replaceChildren(...visiveis.map(l => {
+    const link = `${base}#s=${l.codigo}`;
+    const texto = `Olá, ${l.nome}! 🎁\nO sorteio do amigo oculto${estado.evento ? ` (${estado.evento})` : ""} já saiu.\nToque no seu link secreto para ver quem você tirou (não repasse):\n${link}`;
+    const enviado = () => { l.enviado = true; gravar(); setTimeout(desenhar, 300); };
+    const acoes = el("div", { className: "row" });
+    if (local) {
+      acoes.append(el("a", { className: "btn sec", textContent: "Testar link", href: link, target: "_blank" }));
+    } else {
+      const zap = el("a", {
+        className: "btn zap", target: "_blank", rel: "noopener",
+        href: `https://wa.me/${l.fone}?text=${encodeURIComponent(texto)}`,
+        textContent: l.fone ? "Enviar no WhatsApp" : "Escolher contato no WhatsApp"
+      });
+      zap.onclick = enviado;
+      const copiar = el("button", { type: "button", className: "sec", textContent: "Copiar mensagem" });
+      copiar.onclick = async () => {
+        try { await navigator.clipboard.writeText(texto); copiar.textContent = "Copiado ✓"; enviado(); }
+        catch { prompt("Copie a mensagem:", texto); }
+      };
+      acoes.append(zap, copiar);
+    }
+    return el("div", { className: "envio" },
+      el("strong", { textContent: (l.enviado ? "✅ " : "⬜ ") + l.nome }), acoes);
+  }));
+}
+
+/* ---------- Cópia de segurança ---------- */
+function exportar() {
+  const { links, ...copia } = estado;
+  const url = URL.createObjectURL(new Blob([JSON.stringify(copia, null, 2)], { type: "application/json" }));
+  el("a", { href: url, download: "amigo-oculto-copia.json" }).click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function restaurar(texto) {
+  const d = JSON.parse(texto);
+  const s = v => typeof v === "string" ? v : "";
+  const pessoas = d.pessoas.map(p => {
+    if (!s(p.id) || !s(p.nome) || !Array.isArray(p.bloqueios)) throw new Error("arquivo inválido");
+    return { id: p.id, nome: p.nome, casa: s(p.casa), fone: s(p.fone).replace(/\D/g, ""), bloqueios: p.bloqueios.filter(s) };
+  });
+  return { evento: s(d.evento), data: s(d.data), valor: s(d.valor), duplo: !!d.duplo, semTroca: !!d.semTroca, pessoas, links: null };
+}
+function preencherCampos() {
+  ["evento", "data", "valor"].forEach(c => $(c).value = estado[c]);
+  ["duplo", "semTroca"].forEach(c => $(c).checked = estado[c]);
+}
+
+function iniciarOrganizador() {
+  carregar();
+  $("organizador").hidden = false;
+  $("avisoLocal").hidden = location.protocol !== "file:";
+  preencherCampos();
+
+  ["evento", "data", "valor"].forEach(c => $(c).oninput = () => { estado[c] = $(c).value.trim(); gravar(); });
+  ["duplo", "semTroca"].forEach(c => $(c).onchange = () => { estado[c] = $(c).checked; erro("erroSorteio"); gravar(); });
+  document.querySelectorAll("[data-aba]").forEach(b => b.onclick = () => { aba = b.dataset.aba; desenhar(); });
+
+  $("addLote").onclick = () => {
+    if (!$("lote").value.trim()) return;
+    $("avisoLote").textContent = adicionarLote($("lote").value);
+    $("avisoLote").hidden = false;
+    $("lote").value = "";
+    mudou();
+  };
+
+  $("form").onsubmit = ev => {
+    ev.preventDefault();
+    const nome = $("nome").value.trim(), casa = $("casa").value.trim(), fone = normalizarFone($("fone").value);
+    if (!nome) return erro("erroForm", "Digite o nome.");
+    if (fone === null) return erro("erroForm", "WhatsApp inválido. Use DDD + número, ex.: 38 99999-9999.");
+    if (existe(nome)) return erro("erroForm", "Já existe alguém com esse nome. Use um sobrenome ou apelido.");
+    if (editando) Object.assign(estado.pessoas.find(p => p.id === editando), { nome, casa, fone });
+    else estado.pessoas.push(novaPessoa(nome, casa, fone));
+    const casaAtual = editando ? "" : casa;
+    limparForm();
+    $("casa").value = casaAtual;
+    $("nome").focus();
+    mudou();
+  };
+  $("cancelar").onclick = limparForm;
+
+  $("quem").onchange = () => { atual = $("quem").value; $("busca").value = ""; desenhar(); };
+  $("antes").onclick = $("antes2").onclick = () => irPara(-1);
+  $("depois").onclick = $("depois2").onclick = () => irPara(1);
+  $("busca").oninput = () => desenharGrade(estado.pessoas.find(p => p.id === atual));
+  $("limpar").onclick = () => {
+    const p = estado.pessoas.find(x => x.id === atual);
+    if (!confirm(`Desmarcar todos os bloqueios de ${p.nome}? (A regra da casa continua.)`)) return;
+    if (estado.duplo) estado.pessoas.filter(o => p.bloqueios.includes(o.id)).forEach(o => marcar(o, p, false));
+    p.bloqueios = [];
+    mudou();
+  };
+  $("copiarCasa").onclick = () => {
+    const p = estado.pessoas.find(x => x.id === atual);
+    const moradores = estado.pessoas.filter(o => o.id !== p.id && mesmaCasa(p, o));
+    const alvos = estado.pessoas.filter(o => p.bloqueios.includes(o.id) && !mesmaCasa(p, o));
+    if (!alvos.length) return alert(`Marque primeiro quem ${p.nome} não pode tirar.`);
+    if (!confirm(`${moradores.map(o => o.nome).join(", ")} também não poderá(ão) tirar: ${alvos.map(o => o.nome).join(", ")}. Confirmar?`)) return;
+    moradores.forEach(m => alvos.forEach(a => {
+      marcar(m, a, true);
+      if (estado.duplo) marcar(a, m, true);
+    }));
+    mudou();
+  };
+
+  $("sortear").onclick = () => {
+    const P = estado.pessoas;
+    const falha = problema(P);
+    if (falha) return erro("erroSorteio", falha);
+    const r = sortear(P, estado.semTroca);
+    if (!r) return erro("erroSorteio", "Não foi possível sortear com essas regras. Desative 'Impedir troca direta' ou desmarque alguns bloqueios.");
+    if (!confirm(`Sortear agora entre ${P.length} participantes?`)) return;
+    estado.links = P.map((p, i) => ({
+      nome: p.nome, fone: p.fone, enviado: false,
+      codigo: codificar({ g: p.nome, r: P[r[i]].nome, e: estado.evento, d: estado.data, v: estado.valor })
+    }));
+    erro("erroSorteio"); limparForm(); gravar(); desenhar();
+    scrollTo(0, 0);
+  };
+
+  $("buscaEnvio").oninput = $("pendentes").onchange = desenharEnvios;
+  $("refazer").onclick = () => {
+    if (!confirm("Apagar este sorteio? Links já enviados continuam abrindo o resultado antigo, então será preciso reenviar para TODOS.")) return;
+    estado.links = null; aba = "regras"; gravar(); desenhar();
+  };
+
+  $("exportar").onclick = exportar;
+  $("importar").onclick = () => $("arquivo").click();
+  $("arquivo").onchange = async () => {
+    const f = $("arquivo").files[0];
+    $("arquivo").value = "";
+    if (!f) return;
+    let novo;
+    try { novo = restaurar(await f.text()); }
+    catch { return alert("Não foi possível ler esse arquivo."); }
+    if (estado.pessoas.length && !confirm(`Substituir o cadastro atual pelo do arquivo (${novo.pessoas.length} pessoas)?`)) return;
+    estado = novo; atual = null; limparForm(); preencherCampos(); mudou();
+  };
+
+  desenhar();
+}
+
+const codigo = new URLSearchParams(location.hash.slice(1)).get("s");
+codigo !== null ? mostrarRevelacao(codigo) : iniciarOrganizador();
+addEventListener("hashchange", () => location.reload());
+</script>
+</body>
+</html>
